@@ -2,9 +2,12 @@
 
 ![tests](https://github.com/govindarajug/otp-peek/actions/workflows/test.yml/badge.svg)
 
-Chrome extension: click the toolbar icon, see the newest OTP from your Gmail,
-click it — it's on your clipboard. No more switching to Gmail and hunting for
+Browser extension for Chrome and Firefox: click the toolbar icon, see the
+newest OTP from your Gmail, click it — it's on your clipboard. No more switching to Gmail and hunting for
 the code mid-login.
+
+**Install:** [Chrome Web Store](https://chromewebstore.google.com/detail/otp-peek/jcgpikepfbfinfogbgmnnimljkaapgkl)
+· [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/otp-peek/)
 
 Zero setup: no Google Cloud project, no OAuth, no account connection, no
 Gmail tab needed. It reads Gmail's cookie-authenticated unread-inbox feed,
@@ -19,7 +22,20 @@ which is fresh from the server on every click.
 
 ## Install
 
-From source (works today in every supported browser):
+From the stores (recommended; updates install automatically):
+
+- **Chrome, Edge, Brave, Arc:** [Chrome Web Store](https://chromewebstore.google.com/detail/otp-peek/jcgpikepfbfinfogbgmnnimljkaapgkl)
+  → **Add to Chrome**, then pin it (puzzle icon → pin).
+- **Firefox and Firefox-based browsers:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/otp-peek/)
+  → **Add to Firefox**, then click the OTP Peek icon → **Grant Gmail access**
+  once (Firefox treats host permissions as opt-in).
+
+Switching from a copy you loaded by hand? Remove it first (`chrome://extensions`
+or `about:debugging`), or the Alt+Shift+C hotkey may go to the old copy.
+
+### From source
+
+For development, or to run unreleased changes:
 
 ```sh
 git clone https://github.com/govindarajug/otp-peek.git
@@ -31,7 +47,7 @@ unzip, and load the folder the same way. Store listings (Chrome Web Store,
 addons.mozilla.org) are produced from those same zips; see
 `docs/publishing.md`.
 
-### Chrome / Chromium
+#### Chrome / Chromium
 
 1. Go to `chrome://extensions` and toggle **Developer mode** (top right).
 2. Click **Load unpacked** and select the cloned `otp-peek` directory.
@@ -41,7 +57,7 @@ To update later: `git pull`, then `chrome://extensions` → OTP Peek →
 **Reload**. (Chrome may warn about the `browser_specific_settings` manifest
 key — that's the Firefox section, safe to ignore.)
 
-### Firefox / Firefox-based
+#### Firefox / Firefox-based
 
 1. Go to `about:debugging` → **This Firefox** → **Load Temporary Add-on** →
    pick `manifest.json` in the cloned directory.
@@ -51,10 +67,8 @@ key — that's the Firefox section, safe to ignore.)
 Firefox notes:
 
 - Temporary add-ons unload when Firefox restarts — reload from
-  `about:debugging` after a restart. For a permanent install, Firefox-based
-  browsers and Firefox Developer Edition/ESR let you flip
-  `xpinstall.signatures.required` to `false` in `about:config` and install
-  the directory zipped as an `.xpi`; release Firefox requires AMO signing.
+  `about:debugging` after a restart. For a permanent install, use
+  [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/otp-peek/).
 - Using Multi-Account Containers: sign into Gmail in a normal (no-container)
   tab too — the extension reads the default cookie jar, not container jars.
 
