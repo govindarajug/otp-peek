@@ -103,14 +103,15 @@ Short version: less than any Gmail tab you already have open.
   `mail.google.com`, and `offscreen` — a Chrome-internal mechanic (the only
   way a background worker can reach the clipboard for the hotkey; Firefox
   ignores it). That's the whole list.
-- Small enough to audit yourself before installing: `popup.js` (fetch +
-  render) and `extractor.js` (code ranking) — a few hundred lines, no
+- Small enough to audit yourself before installing: `feed.js` (fetch),
+  `extractor.js` (code ranking), `popup.js` (render), `background.js`
+  (hotkey) and two small Chrome helpers — a few hundred lines in all, no
   dependencies, no build step.
 - Full privacy policy (the one the store listings link to): `PRIVACY.md`.
 
 ## How it works
 
-`popup.js` fetches the atom feed for account slots `u/0..2`. `extractor.js`
+`feed.js` fetches the atom feed for account slots `u/0..2`. `extractor.js`
 parses entries and ranks candidate codes by proximity to keywords like
 "code" / "verification", filtering out years, phone-number fragments, and
 currency amounts. Top 3 from the last 20 minutes render in the popup;
@@ -121,7 +122,7 @@ Known tradeoffs:
 - Unread-only: a code you already read in Gmail stops showing. In the normal
   flow you copy it before ever opening the mail, so this rarely bites.
 - More than three Google accounts in one profile: bump `ACCOUNT_SLOTS` in
-  `popup.js`.
+  `feed.js`.
 - The feed is an ancient Google endpoint and Google's to retire; v1.0's
   Gmail-tab DOM scraper (git history) is the fallback design if that day
   comes.
@@ -129,7 +130,7 @@ Known tradeoffs:
 ## Development
 
 ```sh
-npm test          # 40 tests, stdlib runner, no install needed
+npm test          # 42 tests, stdlib runner, no install needed
 npm run coverage  # enforces 100% line/branch/function coverage on extractor.js
 npm run package   # store-ready zips in dist/ (Chrome + Firefox)
 npm run assets    # re-render icons + store images (needs local Chrome)
