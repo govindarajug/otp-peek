@@ -19,7 +19,16 @@ which is fresh from the server on every click.
 
 ## Install
 
-From source (works today in every supported browser):
+From the stores:
+
+- **Chrome / Chromium:**
+  [Chrome Web Store](https://chromewebstore.google.com/detail/otp-peek/jcgpikepfbfinfogbgmnnimljkaapgkl),
+  then pin **OTP Peek** to the toolbar (puzzle icon → pin).
+- **Firefox / Firefox-based:**
+  [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/otp-peek/),
+  then click the OTP Peek icon → **Grant Gmail access** once.
+
+From source:
 
 ```sh
 git clone https://github.com/govindarajug/otp-peek.git
@@ -31,7 +40,7 @@ unzip, and load the folder the same way. Store listings (Chrome Web Store,
 addons.mozilla.org) are produced from those same zips; see
 `docs/publishing.md`.
 
-### Chrome / Chromium
+### Chrome / Chromium (from source)
 
 1. Go to `chrome://extensions` and toggle **Developer mode** (top right).
 2. Click **Load unpacked** and select the cloned `otp-peek` directory.
@@ -41,7 +50,7 @@ To update later: `git pull`, then `chrome://extensions` → OTP Peek →
 **Reload**. (Chrome may warn about the `browser_specific_settings` manifest
 key — that's the Firefox section, safe to ignore.)
 
-### Firefox / Firefox-based
+### Firefox / Firefox-based (from source)
 
 1. Go to `about:debugging` → **This Firefox** → **Load Temporary Add-on** →
    pick `manifest.json` in the cloned directory.
